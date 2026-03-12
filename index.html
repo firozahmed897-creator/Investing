@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EquiScope | Stock Analysis Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>EquiScope</h1>
+        <p>Commercial-grade multi-layer equity analysis</p>
+      </div>
+      <button id="themeToggle" class="btn-secondary" aria-label="Toggle theme">🌙 Dark</button>
+    </header>
+
+    <main class="container">
+      <section class="card search-card">
+        <form id="stockForm" novalidate>
+          <label for="symbolInput">Ticker / Company Name</label>
+          <div class="input-row">
+            <input id="symbolInput" type="text" placeholder="e.g. AAPL or MSFT" required maxlength="15" />
+            <button type="submit" class="btn-primary">Analyze</button>
+          </div>
+          <small>Set your API key in <code>script.js</code> before production use.</small>
+        </form>
+      </section>
+
+      <section id="loader" class="loader hidden" aria-live="polite">
+        <div class="spinner"></div>
+        <p>Fetching financial data and generating analysis...</p>
+      </section>
+
+      <section id="errorBox" class="card error hidden" role="alert"></section>
+
+      <section id="dashboard" class="dashboard hidden">
+        <article class="card" id="businessCard"></article>
+        <article class="card" id="growthCard"></article>
+        <article class="card" id="profitabilityCard"></article>
+        <article class="card" id="financialCard"></article>
+        <article class="card" id="valuationCard"></article>
+        <article class="card" id="technicalCard"></article>
+        <article class="card final-card" id="verdictCard"></article>
+      </section>
+    </main>
+
+    <template id="progressTemplate">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span class="label"></span>
+          <span class="value"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar"></div>
+        </div>
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
